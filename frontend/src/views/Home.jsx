@@ -107,6 +107,16 @@ export default function Home() {
       <button className="iconbtn" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
     </div>
 
+    <div className="card tappable" style={{ cursor: 'pointer' }} {...tappable(() => nav('/transformation'))}>
+      <div className="row between">
+        <div className="row" style={{ gap: 9 }}>
+          <span className="lrow-i" style={{ background: 'var(--acc)' }}><Icon name="target" /></span>
+          <div><div className="lbl2">PERSONAL PROGRAM</div><div className="ttl">Transformation dashboard</div><div className="ss">Your targets, training and physique progress</div></div>
+        </div>
+        <Icon name="chevronRight" className="chev" />
+      </div>
+    </div>
+
     <div className="card">
       {/* A coach week runs by order, not by weekday, so its progress row stands in for the
           seven dots (components/QueueRow.jsx). The today row below stays as it is: the queue's
