@@ -2190,11 +2190,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   --sep:rgba(145,158,180,.22);
   --sep-op:rgba(145,158,180,.16);
   --orange:#e9a15b;
-  --acc:#e9a15b;
-  --acc-2:#c77d39;
-  --on-acc:#171a24;
-  --acc-soft:rgba(233,161,91,.13);
-  --acc-line:rgba(233,161,91,.35);
   --r-card:13px;
 }
 :root:not([data-theme="light"]) body {
