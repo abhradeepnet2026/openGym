@@ -18,9 +18,9 @@ export function StudioSurface({ children, className = '', onClick, ...props }) {
   return <section className={'studio-surface' + (className ? ' ' + className : '')} onClick={onClick} {...props}>{children}</section>
 }
 
-export function StudioProgress({ value = 0, label }) {
+export function StudioProgress({ value = 0, label, className = '' }) {
   const safe = Math.max(0, Math.min(100, Number(value) || 0))
-  return <div className="studio-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={safe} aria-label={label || 'Progress'}>
+  return <div className={'studio-progress' + (className ? ' ' + className : '')} role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={safe} aria-label={label || 'Progress'}>
     <span style={{ width: safe + '%' }} />
   </div>
 }
