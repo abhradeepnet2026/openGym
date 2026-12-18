@@ -4,7 +4,6 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { lastBW } from '../lib/history.js'
 import { fmtNum, uid } from '../lib/format.js'
-import { t } from '../lib/i18n.js'
 import { bwSheet, measurementLogSheet, confirmSheet } from '../sheets.jsx'
 import { Button, NumberField } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
@@ -108,7 +107,7 @@ export default function Transformation() {
   return <div className="narrow">
     <div className="hdr">
       <div><div className="small muted">YOUR PERSONAL PROGRAM</div><h1>Transformation</h1><div className="sub">Lean, strong, athletic — measured over time.</div></div>
-      <button className="iconbtn" onClick={() => useUI.getState().openSheet(close => <GoalEditor goals={goals} close={close} />)} aria-label="Edit targets"><Icon name="settings" /></button>
+      <button className="iconbtn" onClick={() => useUI.getState().openSheet(close => <GoalEditor goals={goals} close={close} />)} aria-label="Edit targets"><Icon name="gear" /></button>
     </div>
 
     <div className="card">
