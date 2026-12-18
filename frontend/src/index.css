@@ -2389,3 +2389,33 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .plan .empty.plan-empty,.plan .plan-empty{border:1px dashed var(--sep);border-radius:15px;background:var(--surface);padding:24px 18px}
 .plan .plan-link{border:1px solid var(--sep);border-radius:14px;background:var(--surface);overflow:hidden}
 @media(max-width:360px){.plan .list.plan-week .item,.plan .list.plan-loop .item,.plan .list.plan-routines .item{padding-inline:10px}}
+
+
+/* Transformation — personal progress dashboard, sharing the Home studio language. */
+.transformation-redesign{display:flex;flex-direction:column;gap:16px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.transformation-header{margin:4px 0 0;align-items:center}
+.transformation-header h1{font-size:30px;letter-spacing:-.04em;font-weight:650;line-height:1.05;margin:5px 0 3px}
+.transformation-header .sub{font-size:12px;color:var(--label-2)}
+.transformation-hero{background:linear-gradient(145deg,#292e3b 0%,#242a37 65%,#332a28 100%);border-color:rgba(233,161,91,.25);padding:18px}
+.transformation-hero .big{font-size:35px;letter-spacing:-.045em}
+.transformation-hero .studio-progress{height:7px}
+.transformation-hero .btn{min-height:38px}
+.transformation-metrics .studio-section-head{margin-bottom:10px}
+.transformation-metrics .grid2{gap:9px}
+.transformation-redesign .card{background:linear-gradient(155deg,#252c39,#202532);border:1px solid var(--sep);border-radius:14px;padding:14px}
+.transformation-plan h2,.transformation-tracking h2{font-size:17px;font-weight:650;letter-spacing:-.02em}
+.transformation-plan .tag{border-radius:999px;padding:5px 9px}
+.transformation-plan>div[style*="borderTop"],.transformation-tracking>.row{border-color:var(--sep)!important}
+.transformation-plan .btn{min-height:43px}
+.transformation-tracking .row{gap:9px}
+.transformation-tracking .row>div:first-child{min-width:0;flex:1}
+.transformation-tracking .row>div:first-child>div:first-child{font-size:13px}
+.transformation-tracking .row .btn{flex:none;min-height:34px}
+.transformation-disclaimer{font-size:11px;line-height:1.5}
+@media(max-width:360px){
+ .transformation-hero{padding:14px}
+ .transformation-hero .big{font-size:30px}
+ .transformation-metrics .grid2{gap:7px}
+ .transformation-redesign .card{padding:11px}
+ .transformation-tracking .row .btn{padding-inline:9px}
+}
