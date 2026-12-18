@@ -2275,3 +2275,90 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
     transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
   }
 }
+
+
+/* Home — reference implementation for the personal dark studio redesign. */
+.home-redesign{padding-bottom:calc(96px + env(safe-area-inset-bottom));gap:0}
+.home-top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
+.home-top h1{font-size:30px;line-height:1.05;letter-spacing:-.04em;font-weight:650;margin:5px 0 4px}
+.home-date{font-size:13px;color:var(--label-2)}
+.home-settings{width:42px;height:42px;border:1px solid var(--sep);background:var(--surface);border-radius:50%;position:relative}
+.home-eyebrow{font-size:9px;letter-spacing:.14em;font-weight:750;color:var(--label-3)}
+.home-welcome{position:relative;overflow:hidden;min-height:174px;padding:22px;border-radius:18px;border:1px solid rgba(233,161,91,.25);background:linear-gradient(118deg,#292b35 0%,#242936 58%,#382b27 100%);display:flex;align-items:center;margin-bottom:26px}
+.home-welcome-copy{position:relative;z-index:1;max-width:78%}
+.home-welcome h2{font-size:25px;line-height:1.08;letter-spacing:-.04em;margin:9px 0 7px;font-weight:650;max-width:250px}
+.home-welcome p{font-size:12px;line-height:1.5;color:var(--label-2);margin:0 0 16px;max-width:230px}
+.home-welcome-mark{position:absolute;right:12px;bottom:10px;color:rgba(233,161,91,.22);font-size:104px;transform:rotate(-20deg)}
+.home-cta{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#f3f4f6;color:#171a24;padding:10px 15px;font-size:12px;font-weight:700;min-height:38px}
+.home-section{margin:0 0 24px}
+.home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
+.home-section-head h2{font-size:20px;line-height:1.1;letter-spacing:-.025em;font-weight:630;margin:5px 0 0}
+.home-text-action{display:inline-flex;align-items:center;gap:3px;background:none;border:0;color:var(--acc);font-size:12px;font-weight:650;padding:6px 0}
+.home-week-card,.home-weight-card{background:linear-gradient(155deg,#242a37,#202532);border:1px solid var(--sep);border-radius:15px;padding:15px}
+.home-week-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:var(--label-2);font-size:12px}
+.home-week-head .iconbtn{width:29px;height:29px;border-radius:50%;font-size:13px}
+.home-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.home-week-days .wday{min-width:0;display:flex;align-items:center;flex-direction:column;gap:7px;padding:9px 2px 8px;border-radius:10px;background:rgba(255,255,255,.025)}
+.home-week-days .wday.today{background:var(--acc-soft);outline:1px solid var(--acc-line)}
+.home-week-days .wday .lbl{font-size:10px;color:var(--label-3)}
+.home-week-days .wday .num{font-size:13px;font-weight:650;color:var(--label-2)}
+.home-week-days .wday.today .lbl,.home-week-days .wday.today .num{color:var(--acc)}
+.home-week-days .wday .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+.home-week-days .wday .dot.done{background:#76c69a}
+.home-week-days .wday .dot.plan,.home-week-days .wday .dot.ovr{background:var(--acc)}
+.home-week-days .wday .dot.noted{background:#80a9db}
+.home-week-summary{display:flex;align-items:center;gap:10px;margin-top:15px;padding-top:13px;border-top:1px solid var(--sep)}
+.home-week-summary>div:first-child{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.home-week-summary strong{font-size:17px}
+.home-week-summary span{font-size:10px;color:var(--label-2)}
+.home-week-track,.home-weight-progress{height:5px;border-radius:9px;background:var(--surface-3);overflow:hidden;flex:1}
+.home-week-track span,.home-weight-progress span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,#c77d39,#f0b477)}
+.home-week-count{font-size:11px;color:var(--label-2);white-space:nowrap}
+.home-status{font-size:10px;font-weight:650;color:var(--label-2);padding:5px 9px;border-radius:999px;background:var(--surface-2)}
+.home-status.is-done{color:#8bd2a8;background:rgba(93,177,125,.12)}
+.home-status.is-active{color:var(--acc);background:var(--acc-soft)}
+.home-today-card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border:1px solid var(--sep);border-radius:15px;background:linear-gradient(150deg,#252c39,#202532);color:var(--label)}
+.home-today-icon,.home-quick-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--acc-soft);color:#f0b477;font-size:19px}
+.home-today-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.home-today-copy strong{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.home-today-copy small,.home-quick-card small,.home-streak-card small,.home-checkin-card small{font-size:11px;line-height:1.4;color:var(--label-2)}
+.home-today-action{color:var(--label-3)}
+.home-alternative{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px 8px;background:none;border:0;color:var(--label-2);font-size:11px}
+.home-empty-plan{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:19px;border:1px dashed var(--sep);border-radius:15px;margin:0 0 24px;background:var(--surface)}
+.home-empty-icon{font-size:22px;color:var(--acc)}
+.home-empty-plan h3{font-size:17px;margin:0}
+.home-empty-plan p{font-size:12px;color:var(--label-2);margin:0 0 3px}
+.home-empty-plan .btn{width:100%}
+.home-weight-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-weight-main>div{display:flex;align-items:baseline;gap:6px}
+.home-weight-main strong{font-size:34px;letter-spacing:-.045em;font-weight:650}
+.home-weight-main span{font-size:13px;color:var(--label-2)}
+.home-weight-meta{display:flex;justify-content:space-between;gap:10px;margin:2px 0 12px;font-size:10px;color:var(--label-2)}
+.home-weight-meta button,.home-weight-foot button{border:0;background:none;color:var(--acc);font-size:10px;font-weight:650}
+.home-weight-progress{margin-bottom:10px}
+.home-weight-chart{margin:0 -3px}
+.home-weight-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:9px;border-top:1px solid var(--sep);font-size:10px;color:var(--label-2)}
+.home-weight-foot button{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.home-weight-empty{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-weight-empty p{font-size:12px;color:var(--label-2);margin:0}
+.home-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.home-quick-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:14px;border:1px solid var(--sep);border-radius:14px;background:var(--surface);color:var(--label);text-align:left}
+.home-quick-card .home-quick-icon{width:35px;height:35px;font-size:16px;margin-bottom:3px}
+.home-quick-card strong{font-size:12px}
+.home-quick-card small{font-size:10px}
+.home-quick-card>.icn:last-child{position:absolute;right:12px;top:15px;color:var(--label-3);font-size:13px}
+.home-streak-card,.home-checkin-card{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--sep);border-radius:14px;background:var(--surface);color:var(--label);text-align:left;margin-bottom:10px}
+.home-streak-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(233,161,91,.12);color:#f0a45c;font-size:19px}
+.home-streak-card>div,.home-checkin-card span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.home-streak-card strong,.home-checkin-card strong{font-size:13px}
+.home-streak-card>.icn:last-child,.home-checkin-card>.icn:last-child{margin-left:auto;color:var(--label-3)}
+.home-checkin-card> .icn:first-child{color:var(--acc);font-size:19px}
+.home-empty{display:flex;flex-direction:column;gap:10px;padding:12px;color:var(--label-2);font-size:12px}
+@media(max-width:360px){
+  .home-welcome{padding:17px;min-height:160px}
+  .home-welcome h2{font-size:22px}
+  .home-week-card,.home-weight-card{padding:12px}
+  .home-week-days{gap:3px}
+  .home-week-days .wday{padding-inline:0}
+  .home-quick-card{padding:11px}
+}
