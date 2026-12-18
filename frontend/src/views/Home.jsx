@@ -33,7 +33,6 @@ export default function Home() {
   const routine = todayRoutines[0] || null
   const todayName = todayRoutines.map(r => r.name).join(' + ')
   // A fulfilled pin (a coach session pinned to today and since done) reads as no override.
-  const todayOvr = S.dayPlan[todayISO()] !== undefined && pinState(S, S.dayPlan[todayISO()]) !== 'done'
   // An open editor on a saved workout (lib/session-edit.js) holds S.active too, but it is not a
   // session in progress: the row takes you back to it as an edit, the way the tab bar does.
   const editingSaved = !!S.active?.editingWorkoutId
@@ -104,7 +103,6 @@ export default function Home() {
   const weightProgress = bw && S.targetW
     ? Math.max(0, Math.min(100, Math.round((1 - Math.abs(S.targetW - bw.w) / Math.max(bw.w, S.targetW, 1)) * 100)))
     : null
-  const greeting = today.getHours() < 12 ? 'Good morning' : today.getHours() < 18 ? 'Good afternoon' : 'Good evening'
 
   return <main className="narrow home-redesign">
     <header className="home-top">
@@ -124,7 +122,7 @@ export default function Home() {
         <h2>{t('Build your strongest self.')}</h2>
         <p>{t('A simple plan. Consistent work. Measurable progress.')}</p>
         <button className="home-cta" onClick={() => nav('/transformation')}>
-          {t('View transformation')} <Icon name="arrowUpRight" />
+          {t('View transformation')} <Icon name="chevronRight" />
         </button>
       </div>
       <div className="home-welcome-mark" aria-hidden="true"><Icon name="dumbbell" /></div>
@@ -190,7 +188,7 @@ export default function Home() {
           </div>
           {S.targetW && <div className="home-weight-progress"><span style={{ width: weightProgress + '%' }} /></div>}
           <div className="home-weight-chart"><LineChart points={bwPoints} h={112} unit={S.unit} goal={S.targetW} axes={false} /></div>
-          <div className="home-weight-foot"><span>{delta == null || !delta ? t('Keep logging to see your trend') : (delta < 0 ? t('Down') : t('Up')) + ' ' + fmtNum(Math.abs(delta)) + ' ' + S.unit + ' ' + t('since last entry')}</span><button onClick={() => nav('/stats')}>{t('See progress')} <Icon name="arrowUpRight" /></button></div>
+          <div className="home-weight-foot"><span>{delta == null || !delta ? t('Keep logging to see your trend') : (delta < 0 ? t('Down') : t('Up')) + ' ' + fmtNum(Math.abs(delta)) + ' ' + S.unit + ' ' + t('since last entry')}</span><button onClick={() => nav('/stats')}>{t('See progress')} <Icon name="chevronRight" /></button></div>
         </> : <div className="home-weight-empty"><p>{t('No weigh-ins yet. Log your weight to start the curve.')}</p><Button size="sm" icon="plus" onClick={() => bwSheet()}>{t('Log first weight')}</Button></div>}
       </div>}
     </section>
