@@ -1,0 +1,60 @@
+name: Build personal Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/personalized-physique-tracker
+    paths:
+      - 'frontend/**'
+      - 'catalogue/**'
+      - 'scripts/catalogue/**'
+      - '.github/workflows/personal-android-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: personal-android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build mobile web bundle and sync Capacitor
+        working-directory: frontend
+        run: npm run build:mobile
+
+      - name: Build Android debug APK
+        working-directory: frontend/android
+        run: ./gradlew --no-daemon assembleSideloadDebug
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-openGym-android-debug
+          path: frontend/android/app/build/outputs/apk/sideload/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
