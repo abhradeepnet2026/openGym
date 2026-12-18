@@ -18,7 +18,7 @@ function Metric({ label, value, unit, hint }) {
     <div className="small muted">{label}</div>
     <div style={{ fontSize: 25, fontWeight: 650, letterSpacing: '-.04em', marginTop: 5 }}>{value}{unit && <span className="muted" style={{ fontSize: 13, marginLeft: 4 }}>{unit}</span>}</div>
     {hint && <div className="small muted" style={{ marginTop: 4 }}>{hint}</div>}
-  </main>
+  </div>
 }
 
 function GoalEditor({ goals, close }) {
