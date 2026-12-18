@@ -7,6 +7,7 @@ import { fmtNum, uid } from '../lib/format.js'
 import { bwSheet, measurementLogSheet, confirmSheet } from '../sheets.jsx'
 import { Button, NumberField } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
+import { StudioEyebrow, StudioProgress, StudioSurface, StudioSectionHeading } from '../components/StudioUI.jsx'
 
 const DEFAULTS = { startWeight: 86, targetMin: 78, targetMax: 81, calories: 2000, protein: 160, days: 3 }
 const readGoals = S => ({ ...DEFAULTS, ...(S.transformationGoals || {}) })
@@ -17,7 +18,7 @@ function Metric({ label, value, unit, hint }) {
     <div className="small muted">{label}</div>
     <div style={{ fontSize: 25, fontWeight: 650, letterSpacing: '-.04em', marginTop: 5 }}>{value}{unit && <span className="muted" style={{ fontSize: 13, marginLeft: 4 }}>{unit}</span>}</div>
     {hint && <div className="small muted" style={{ marginTop: 4 }}>{hint}</div>}
-  </div>
+  </main>
 }
 
 function GoalEditor({ goals, close }) {
@@ -104,34 +105,37 @@ export default function Transformation() {
   const recentWorkouts = useMemo(() => (S.workouts || []).filter(w => w.d >= new Date(Date.now() - 7 * 86400000).toISOString().slice(0,10)).length, [S.workouts])
   const unit = S.unit || 'kg'
 
-  return <div className="narrow">
-    <div className="hdr">
-      <div><div className="small muted">YOUR PERSONAL PROGRAM</div><h1>Transformation</h1><div className="sub">Lean, strong, athletic — measured over time.</div></div>
+  return <main className="narrow transformation-redesign">
+    <header className="hdr transformation-header">
+      <div><StudioEyebrow>YOUR PERSONAL PROGRAM</StudioEyebrow><h1>Transformation</h1><div className="sub">Lean, strong, athletic — measured over time.</div></div>
       <button className="iconbtn" onClick={() => useUI.getState().openSheet(close => <GoalEditor goals={goals} close={close} />)} aria-label="Edit targets"><Icon name="gear" /></button>
-    </div>
+    </header>
 
-    <div className="card">
+    <StudioSurface className="transformation-hero">
       <div className="row between" style={{ marginBottom: 12 }}>
         <div><div className="small muted">CURRENT WEIGHT</div><div className="big">{weight == null ? '—' : fmtNum(weight)} <span className="muted" style={{ fontSize: 15 }}>{unit}</span></div></div>
         <div style={{ textAlign: 'right' }}><div className="small muted">TARGET RANGE</div><div style={{ fontSize: 20, fontWeight: 650 }}>{goals.targetMin}–{goals.targetMax} kg</div></div>
       </div>
-      <div style={{ height: 8, borderRadius: 8, background: 'var(--surface-2)', overflow: 'hidden' }}><div style={{ width: progress + '%', height: '100%', background: 'var(--acc)', borderRadius: 8, transition: 'width 180ms' }} /></div>
+      <StudioProgress value={progress} label="Transformation progress" />
       <div className="row between small muted" style={{ marginTop: 7 }}><span>Starting point: {goals.startWeight} kg</span><span>{Math.round(progress)}% of range progress</span></div>
       {weight != null && <div className="small muted" style={{ marginTop: 8 }}>{remaining === 0 ? 'You are within or below your target range.' : fmtNum(remaining) + ' ' + unit + ' to the upper end of your target range.'}</div>}
       <div className="row" style={{ gap: 8, marginTop: 14 }}>
         <Button size="sm" variant="primary" icon="plus" onClick={() => bwSheet()}>Log weight</Button>
         <Button size="sm" icon="ruler" onClick={() => measurementLogSheet()}>Measurements</Button>
       </div>
-    </div>
+    </StudioSurface>
 
+    <section className="transformation-metrics">
+      <StudioSectionHeading eyebrow="YOUR DAILY TARGETS" title="The numbers" />
     <div className="grid2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
       <Metric label="Daily calories" value={goals.calories.toLocaleString()} unit="kcal" hint="Initial estimate" />
       <Metric label="Daily protein" value={goals.protein} unit="g" hint="Muscle retention support" />
       <Metric label="Training target" value={goals.days} unit="days/week" hint="Home dumbbell training" />
       <Metric label="Workouts this week" value={recentWorkouts} hint="From your workout log" />
     </div>
+    </section>
 
-    <div className="card">
+    <StudioSurface className="transformation-plan">
       <div className="row between"><h2 style={{ margin: 0 }}>Training plan</h2><span className="tag acc">3 days / week</span></div>
       <div className="muted small" style={{ margin: '7px 0 12px' }}>Built around two 5–10 kg dumbbells and bodyweight. Start with controlled reps and finish most sets with 1–3 good reps left.</div>
       {[
@@ -146,9 +150,9 @@ export default function Transformation() {
       <div style={{ height: 8 }} />
       <Button block variant="tinted" onClick={() => nav('/plan')}>Open workout planner <Icon name="chevronRight" /></Button>
       <div className="small muted" style={{ marginTop: 9 }}>Uses exercises from the app catalogue. The 5–10 kg dumbbells may require slow reps, single-side work and gradual progression. Existing routines are kept; only occupied Monday, Wednesday or Friday slots are reassigned after confirmation.</div>
-    </div>
+    </StudioSurface>
 
-    <div className="card">
+    <StudioSurface className="transformation-tracking">
       <h2 style={{ margin: '0 0 7px' }}>Track your physique</h2>
       <div className="row between" style={{ padding: '9px 0', borderBottom: '1px solid var(--sep)' }}>
         <div><div style={{ fontWeight: 550 }}>Body measurements</div><div className="small muted">Chest, waist, shoulders, arms and more</div></div>
@@ -162,7 +166,7 @@ export default function Transformation() {
         <div><div style={{ fontWeight: 550 }}>Workout history & strength</div><div className="small muted">Review consistency and lifting progress</div></div>
         <Button size="sm" variant="ghost" onClick={() => nav('/stats')}>Open</Button>
       </div>
-    </div>
-    <div className="small muted" style={{ lineHeight: 1.5, padding: '0 4px 12px' }}>Calorie and protein numbers are provisional estimates. Use weekly average weight trends over 2–3 weeks to adjust gradually; daily scale changes are noisy. A target weight is a checkpoint, not a required final physique.</div>
+    </StudioSurface>
+    <div className="small muted transformation-disclaimer" style={{ lineHeight: 1.5, padding: '0 4px 12px' }}>Calorie and protein numbers are provisional estimates. Use weekly average weight trends over 2–3 weeks to adjust gradually; daily scale changes are noisy. A target weight is a checkpoint, not a required final physique.</div>
   </div>
 }
