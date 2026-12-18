@@ -168,5 +168,5 @@ export default function Transformation() {
       </div>
     </StudioSurface>
     <div className="small muted transformation-disclaimer" style={{ lineHeight: 1.5, padding: '0 4px 12px' }}>Calorie and protein numbers are provisional estimates. Use weekly average weight trends over 2–3 weeks to adjust gradually; daily scale changes are noisy. A target weight is a checkpoint, not a required final physique.</div>
-  </div>
+  </main>
 }
