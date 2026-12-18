@@ -2364,3 +2364,28 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .studio-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
 .studio-section-head h2{font-size:20px;line-height:1.1;letter-spacing:-.025em;font-weight:630;margin:5px 0 0}
 .studio-section-action{display:inline-flex;align-items:center;gap:3px;background:none;border:0;color:var(--acc);font-size:12px;font-weight:650;padding:6px 0}
+
+
+/* Planning screens share the same editorial hierarchy and surface language. */
+.plan .hdr h1{font-size:29px;line-height:1.05;letter-spacing:-.04em;font-weight:650;margin:5px 0 4px}
+.plan .hdr .studio-eyebrow{margin-bottom:2px}
+.plan .plan-views{padding:4px;border:1px solid var(--sep);border-radius:999px;background:var(--surface);gap:3px}
+.plan-views button{border-radius:999px!important;font-weight:600}
+.plan .plan-mode{border:1px solid var(--sep);border-radius:15px;background:linear-gradient(155deg,#242a37,#202532);overflow:hidden}
+.plan .plan-mode .lrow{padding:14px}
+.plan .plan-mode .lrow-i{background:var(--acc-soft);color:var(--acc)}
+.plan .list.plan-week,.plan .list.plan-loop,.plan .list.plan-routines{overflow:hidden;border:1px solid var(--sep);border-radius:14px;background:var(--surface)}
+.plan .list.plan-week .item,.plan .list.plan-loop .item,.plan .list.plan-routines .item{background:transparent;border-bottom:1px solid var(--sep-op);min-height:66px;padding:12px 14px}
+.plan .list.plan-week .item:last-child,.plan .list.plan-loop .item:last-child,.plan .list.plan-routines .item:last-child{border-bottom:0}
+.plan .plan-day-n{font-size:12px;font-weight:700;letter-spacing:.02em}
+.plan .plan-day-n.today{color:var(--acc)}
+.plan .plan-day .lrow-i,.plan .plan-routine .lrow-i,.plan .rotation-row .lrow-i{width:38px;height:38px;border-radius:11px;background:var(--surface-2);color:var(--acc)}
+.plan .plan-day .lrow-i.rest{background:var(--surface-2);color:var(--label-3)}
+.plan .plan-order{width:27px;height:27px;background:var(--surface-2);color:var(--label-2)}
+.plan .plan-order.next{background:var(--acc);color:var(--on-acc)}
+.plan .plan-textbtn{font-size:13px;font-weight:650}
+.plan .plan-sec-h{margin-top:24px}
+.plan .sect-f{font-size:11px;line-height:1.5;color:var(--label-3)}
+.plan .empty.plan-empty,.plan .plan-empty{border:1px dashed var(--sep);border-radius:15px;background:var(--surface);padding:24px 18px}
+.plan .plan-link{border:1px solid var(--sep);border-radius:14px;background:var(--surface);overflow:hidden}
+@media(max-width:360px){.plan .list.plan-week .item,.plan .list.plan-loop .item,.plan .list.plan-routines .item{padding-inline:10px}}
