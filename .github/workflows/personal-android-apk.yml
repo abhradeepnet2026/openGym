@@ -2,6 +2,14 @@ name: Build personal Android APK
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - 'catalogue/**'
+      - 'scripts/catalogue/**'
+      - '.github/workflows/personal-android-apk.yml'
   push:
     branches:
       - feature/personalized-physique-tracker
