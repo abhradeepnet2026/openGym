@@ -12,6 +12,7 @@ import { queueOf, queueView, weekTally, pinState } from '../lib/queue.js'
 import { scheduleModeOf } from '../lib/rotation.js'
 import { useConnectionTrouble } from '../components/SyncBanner.jsx'
 import { Button } from '../components/ui.jsx'
+import { StudioEyebrow, StudioProgress } from '../components/StudioUI.jsx'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { dayNoteOf } from '../lib/day-notes.js'
@@ -107,7 +108,7 @@ export default function Home() {
   return <main className="narrow home-redesign">
     <header className="home-top">
       <div>
-        <div className="home-eyebrow">{t('YOUR TRAINING SPACE')}</div>
+        <StudioEyebrow>{t('YOUR TRAINING SPACE')}</StudioEyebrow>
         <h1>{user ? t('Hi {0}', user.name) : 'openGym'}</h1>
         <div className="home-date">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       </div>
@@ -130,7 +131,7 @@ export default function Home() {
 
     <section className="home-section">
       <div className="home-section-head">
-        <div><div className="home-eyebrow">{t('STAY CONSISTENT')}</div><h2>{t('This week')}</h2></div>
+        <div><StudioEyebrow>{t('STAY CONSISTENT')}</StudioEyebrow><h2>{t('This week')}</h2></div>
         <button className="home-text-action" onClick={() => nav('/stats')}>{t('Activity')} <Icon name="chevronRight" /></button>
       </div>
       <div className="home-week-card">
@@ -147,14 +148,14 @@ export default function Home() {
           </>}
         <div className="home-week-summary">
           <div><strong>{doneThisWeek}</strong><span>{t('workouts completed')}</span></div>
-          <div className="home-week-track"><span style={{ width: (plannedPerWeek ? Math.min(100, doneThisWeek / plannedPerWeek * 100) : 0) + '%' }} /></div>
+          <StudioProgress className="home-week-track" value={plannedPerWeek ? doneThisWeek / plannedPerWeek * 100 : 0} label={t('Weekly workout progress')} />
           <div className="home-week-count">{plannedPerWeek ? doneThisWeek + ' / ' + plannedPerWeek : doneThisWeek}</div>
         </div>
       </div>
     </section>
 
     <section className="home-section">
-      <div className="home-section-head"><div><div className="home-eyebrow">{t('YOUR SCHEDULE')}</div><h2>{t('Today')}</h2></div><span className={'home-status' + (doneToday ? ' is-done' : S.active ? ' is-active' : '')}>{S.active ? t('In progress') : doneToday ? t('Completed') : routine ? t('Planned') : t('Rest day')}</span></div>
+      <div className="home-section-head"><div><StudioEyebrow>{t('YOUR SCHEDULE')}</StudioEyebrow><h2>{t('Today')}</h2></div><span className={'home-status' + (doneToday ? ' is-done' : S.active ? ' is-active' : '')}>{S.active ? t('In progress') : doneToday ? t('Completed') : routine ? t('Planned') : t('Rest day')}</span></div>
       <button className="home-today-card" onClick={onToday}>
         <span className="home-today-icon"><Icon name={S.active ? 'play' : doneToday ? 'checkCircle' : routine ? glyphOf(routine.emoji) : 'moon'} /></span>
         <span className="home-today-copy">
@@ -175,7 +176,7 @@ export default function Home() {
     </section>}
 
     <section className="home-section">
-      <div className="home-section-head"><div><div className="home-eyebrow">{t('YOUR NUMBERS')}</div><h2>{t('Body weight')}</h2></div><button className="home-text-action" onClick={() => nav('/measurements')}>{t('Measurements')} <Icon name="chevronRight" /></button></div>
+      <div className="home-section-head"><div><StudioEyebrow>{t('YOUR NUMBERS')}</StudioEyebrow><h2>{t('Body weight')}</h2></div><button className="home-text-action" onClick={() => nav('/measurements')}>{t('Measurements')} <Icon name="chevronRight" /></button></div>
       {S.showWeightCard !== false && <div className="home-weight-card">
         {bw ? <>
           <div className="home-weight-main">
@@ -186,7 +187,7 @@ export default function Home() {
             <span>{fmtDate(bw.d, true)}</span>
             {S.targetW ? <span>{t('Target')}: {fmtNum(S.targetW)} {S.unit}</span> : <button onClick={goalSheet}>{t('Set a goal')}</button>}
           </div>
-          {S.targetW && <div className="home-weight-progress"><span style={{ width: weightProgress + '%' }} /></div>}
+          {S.targetW && <StudioProgress className="home-weight-progress" value={weightProgress} label={t('Weight goal progress')} />}
           <div className="home-weight-chart"><LineChart points={bwPoints} h={112} unit={S.unit} goal={S.targetW} axes={false} /></div>
           <div className="home-weight-foot"><span>{delta == null || !delta ? t('Keep logging to see your trend') : (delta < 0 ? t('Down') : t('Up')) + ' ' + fmtNum(Math.abs(delta)) + ' ' + S.unit + ' ' + t('since last entry')}</span><button onClick={() => nav('/stats')}>{t('See progress')} <Icon name="chevronRight" /></button></div>
         </> : <div className="home-weight-empty"><p>{t('No weigh-ins yet. Log your weight to start the curve.')}</p><Button size="sm" icon="plus" onClick={() => bwSheet()}>{t('Log first weight')}</Button></div>}
