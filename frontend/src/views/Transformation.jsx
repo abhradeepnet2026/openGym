@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { lastBW } from '../lib/history.js'
-import { fmtNum, todayISO } from '../lib/format.js'
+import { fmtNum, uid } from '../lib/format.js'
 import { t } from '../lib/i18n.js'
-import { bwSheet, measurementLogSheet } from '../sheets.jsx'
+import { bwSheet, measurementLogSheet, confirmSheet } from '../sheets.jsx'
 import { Button, NumberField } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 
@@ -53,11 +53,51 @@ function GoalEditor({ goals, close }) {
   </div>
 }
 
+
+const HOME_ROUTINES = [
+  { name: 'Upper A · Home Dumbbells', emoji: 'arm', exercises: [
+    ['2393', 4, 12], ['2982', 3, 12], ['0334', 3, 15], ['2487', 3, 15], ['0294', 3, 12], ['1771', 2, 12],
+  ] },
+  { name: 'Lower + Core · Home', emoji: 'legs', exercises: [
+    ['2290', 3, 10], ['1459', 4, 12], ['1760', 3, 15], ['3335', 3, 15], ['1178', 3, 15], ['0872', 3, 15],
+  ] },
+  { name: 'Upper B · Home Dumbbells', emoji: 'arm', exercises: [
+    ['2921', 3, 8], ['5093', 3, 12], ['2393', 3, 15], ['0334', 3, 15], ['0298', 3, 12], ['2487', 2, 15],
+  ] },
+]
+const HOME_DAYS = [1, 3, 5]
+
+function installHomeProgram() {
+  const state = useStore.getState().S
+  const taken = HOME_DAYS.some(day => [].concat(state.week?.[day] || []).some(id => state.routines.some(r => r.id === id)))
+  const apply = () => {
+    useStore.getState().update(s => {
+      const ids = HOME_ROUTINES.map(def => {
+        const exerciseIds = def.exercises.map(([id]) => id)
+        const existing = s.routines.find(r => r.name === def.name && r.ex?.length === exerciseIds.length && r.ex.every((e, i) => e.id === exerciseIds[i]))
+        if (existing) return existing.id
+        const routine = { id: uid(), name: def.name, emoji: def.emoji, ex: def.exercises.map(([id, sets, reps]) => ({ id, sets, reps, weight: 0 })) }
+        s.routines.push(routine)
+        return routine.id
+      })
+      HOME_DAYS.forEach((day, i) => { s.week[day] = [ids[i]] })
+    })
+    useUI.getState().toast('Your 3-day home program is in Plan')
+  }
+  if (taken) {
+    confirmSheet({
+      title: 'Add your 3-day home program?',
+      message: 'Your existing routines will stay saved. Monday, Wednesday and Friday assignments will be replaced by this program.',
+      confirmText: 'Add program',
+      onConfirm: apply,
+    })
+  } else apply()
+}
+
 export default function Transformation() {
   const nav = useNavigate()
   const S = useStore(s => s.S)
   const goals = readGoals(S)
-  const [showPlan, setShowPlan] = useState(false)
   const current = lastBW(S)
   const weight = current?.w ?? null
   const remaining = weight == null ? null : Math.max(0, weight - goals.targetMax)
@@ -103,8 +143,10 @@ export default function Transformation() {
         <div className="small" style={{ fontWeight: 650, color: 'var(--acc)' }}>{day}</div>
         <div className="small" style={{ lineHeight: 1.5, marginTop: 4 }}>{exercises}</div>
       </div>)}
+      <Button block variant="primary" onClick={installHomeProgram}>Add this 3-day program to my Plan</Button>
+      <div style={{ height: 8 }} />
       <Button block variant="tinted" onClick={() => nav('/plan')}>Open workout planner <Icon name="chevronRight" /></Button>
-      <div className="small muted" style={{ marginTop: 9 }}>This is your suggested structure. Add matching exercises and schedule them in Plan; it does not silently replace existing routines.</div>
+      <div className="small muted" style={{ marginTop: 9 }}>Uses exercises from the app catalogue. The 5–10 kg dumbbells may require slow reps, single-side work and gradual progression. Existing routines are kept; only occupied Monday, Wednesday or Friday slots are reassigned after confirmation.</div>
     </div>
 
     <div className="card">
